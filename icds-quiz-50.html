@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICDS বাংলা MCQ Quiz — ৫০ প্রশ্ন</title>
+  <style>
+    :root { --purple:#6d28d9; --green:#15803d; --greenbg:#dcfce7; --red:#b91c1c; --redbg:#fee2e2; --ink:#172033; --muted:#64748b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; color:var(--ink); background:linear-gradient(135deg,#f5f3ff,#eff6ff); }
+    .app { width:min(100%,680px); min-height:100vh; margin:auto; background:#fff; box-shadow:0 0 30px #33415518; }
+    header { padding:22px 20px 18px; color:#fff; background:linear-gradient(135deg,#5b21b6,#7c3aed); }
+    h1 { font-size:1.3rem; margin:0 0 5px; } .sub { margin:0; opacity:.88; font-size:.9rem; }
+    .progress-wrap { padding:18px 20px 0; } .progress-row { display:flex; justify-content:space-between; color:var(--muted); font-size:.88rem; margin-bottom:8px; }
+    .bar { height:9px; border-radius:99px; background:#e9e5f8; overflow:hidden; } .bar > div { height:100%; width:0; background:linear-gradient(90deg,#7c3aed,#a855f7); transition:width .25s; }
+    main { padding:22px 20px 32px; } .tag { display:inline-block; border-radius:99px; padding:5px 10px; background:#f3e8ff; color:#6b21a8; font-size:.78rem; font-weight:700; }
+    .question { font-size:1.22rem; line-height:1.58; font-weight:700; margin:14px 0 20px; }
+    .options { display:grid; gap:11px; } .option { width:100%; text-align:left; background:#fff; border:1.5px solid #dce1ea; border-radius:13px; padding:14px 15px; cursor:pointer; font:inherit; color:var(--ink); font-size:1rem; line-height:1.4; transition:.15s; }
+    .option:hover:not(:disabled) { border-color:#8b5cf6; background:#faf5ff; transform:translateY(-1px); }
+    .option:disabled { cursor:default; } .letter { display:inline-grid; place-items:center; width:28px; height:28px; margin-right:9px; border-radius:50%; background:#f1f5f9; font-size:.85rem; font-weight:800; }
+    .option.correct { border-color:var(--green); background:var(--greenbg); color:#14532d; } .option.correct .letter { background:#22c55e; color:#fff; }
+    .option.wrong { border-color:var(--red); background:var(--redbg); color:#7f1d1d; } .option.wrong .letter { background:#ef4444; color:#fff; }
+    .feedback { display:none; margin-top:20px; border-radius:14px; padding:15px; background:#f8fafc; border-left:5px solid #94a3b8; line-height:1.55; }
+    .feedback.show { display:block; } .feedback.good { border-color:#22c55e; background:#f0fdf4; } .feedback.bad { border-color:#ef4444; background:#fef2f2; }
+    .answer-line { font-weight:800; margin-bottom:5px; } .next { width:100%; margin-top:17px; padding:14px; border:0; border-radius:13px; cursor:pointer; background:var(--purple); color:#fff; font:inherit; font-weight:800; font-size:1rem; }
+    .next:hover { background:#5b21b6; } .result { text-align:center; padding:30px 10px; } .score { font-size:3rem; font-weight:900; color:#6d28d9; margin:12px 0; } .restart { max-width:330px; }
+    footer { text-align:center; color:#94a3b8; font-size:.75rem; padding:0 20px 24px; }
+  </style>
+</head>
+<body>
+  <section class="app">
+    <header><h1>ICDS বাংলা MCQ Quiz</h1><p class="sub">৫০টি প্রশ্ন • ভুল থেকে শেখার প্র্যাকটিস</p></header>
+    <div class="progress-wrap"><div class="progress-row"><span id="count">প্রশ্ন ১ / ৫০</span><span id="scoreTop">স্কোর: ০</span></div><div class="bar"><div id="bar"></div></div></div>
+    <main id="quiz"></main><footer>প্রতিটি প্রশ্নে উত্তর দেওয়ার পর সঠিক উত্তর ও ছোট ব্যাখ্যা দেখুন।</footer>
+  </section>
+  <script>
+    const questions = [
+      ['ভিটামিন C-এর রাসায়নিক নাম কী?', ['রেটিনল','ক্যালসিফেরল','থায়ামিন','অ্যাসকরবিক অ্যাসিড'], 3, 'ভিটামিন C-এর রাসায়নিক নাম অ্যাসকরবিক অ্যাসিড।'],
+      ['শিশুর ছয় মাস বয়সের পর মায়ের দুধের পাশাপাশি সম্পূরক খাবার দেওয়া শুরু করাকে কী বলে?', ['এক্সক্লুসিভ ব্রেস্টফিডিং','উইনিং / সম্পূরক খাদ্য শুরু','রিহাইড্রেশন','ইমিউনাইজেশন'], 1, '৬ মাস পূর্ণ হলে মায়ের দুধের সঙ্গে সম্পূরক খাদ্য শুরু করা হয়।'],
+      ['গর্ভবতী নারীর রক্তাল্পতা নির্ধারণে সাধারণত কী মাপা হয়?', ['হিমোগ্লোবিনের মাত্রা','রক্তচাপ','প্লেটলেট কাউন্ট','রক্তের শর্করা'], 0, 'রক্তে হিমোগ্লোবিনের মাত্রা দেখে রক্তাল্পতা বোঝা হয়।'],
+      ['উচ্চতার তুলনায় শিশুর ওজন খুব কম হলে তাকে কী বলা হয়?', ['স্টান্টিং','ওয়েস্টিং','ওবেসিটি','গয়টার'], 1, 'ওজন-অনুপাতে-উচ্চতা কম হওয়া ওয়েস্টিং, অর্থাৎ তীব্র অপুষ্টির নির্দেশক।'],
+      ['কলোস্ট্রামে কোন অ্যান্টিবডি বেশি থাকে?', ['IgA','IgE','IgD','IgM'], 0, 'কলোস্ট্রামের IgA নবজাতককে সংক্রমণ থেকে সুরক্ষায় সাহায্য করে।'],
+      ['ICDS-এ গুরুতর অপুষ্ট শিশুর জন্য দৈনিক কত ক্যালোরি সম্পূরক খাদ্য দেওয়া হয়?', ['৩০০ kcal','৫০০ kcal','৮০০ kcal','১০০০ kcal'], 2, 'গুরুতর অপুষ্ট শিশুর জন্য ৮০০ kcal ও ২০–২৫ গ্রাম প্রোটিনের বিধান প্রচলিত।'],
+      ['রিকেটস রোগ প্রধানত কোন অঙ্গকে ক্ষতিগ্রস্ত করে?', ['পেশি','ফুসফুস','যকৃৎ','হাড়'], 3, 'ভিটামিন D-এর ঘাটতিজনিত রিকেটস হাড়কে দুর্বল ও বিকৃত করে।'],
+      ['জলে দ্রবণীয় ভিটামিন কোনগুলি?', ['A ও D','B ও C','D ও K','A ও K'], 1, 'ভিটামিন B ও C জলে দ্রবণীয়; A, D, E, K চর্বিতে দ্রবণীয়।'],
+      ['পোষণ পক্ষ সাধারণত কোন মাসে পালিত হয়?', ['মার্চ','জুলাই','অক্টোবর','ডিসেম্বর'], 0, 'পরীক্ষার সাধারণ উত্তরে পোষণ পক্ষ মার্চ মাসে বলা হয়; তারিখ প্রতিবছর বদলাতে পারে।'],
+      ['সুস্থ প্রাপ্তবয়স্কের সাধারণ স্বাভাবিক রক্তচাপ কত?', ['৮০/১২০ mmHg','১০০/১৬০ mmHg','১২০/৮০ mmHg','৯০/১১০ mmHg'], 2, 'স্বাভাবিক রক্তচাপের সাধারণ মান ১২০/৮০ mmHg।'],
+      ['মা ও শিশুর টিকাকরণের রেকর্ড রাখা কার্ডের নাম কী?', ['MCP কার্ড','আধার কার্ড','রেশন কার্ড','স্বাস্থ্য কার্ড'], 0, 'MCP অর্থ Mother and Child Protection Card।'],
+      ['যক্ষ্মা (TB) প্রধানত কোন অঙ্গকে আক্রান্ত করে?', ['হৃদপিণ্ড','ফুসফুস','বৃক্ক','পাকস্থলী'], 1, 'TB প্রধানত ফুসফুসকে আক্রান্ত করে, যদিও অন্য অঙ্গও আক্রান্ত হতে পারে।'],
+      ['ডায়রিয়ায় ORS কোন গুরুত্বপূর্ণ খনিজের ঘাটতি পূরণ করে?', ['আয়রন ও জিঙ্ক','ক্যালসিয়াম','সোডিয়াম ও পটাশিয়াম','আয়োডিন'], 2, 'ORS জল ও ইলেকট্রোলাইট, বিশেষত সোডিয়াম ও পটাশিয়ামের ঘাটতি পূরণ করে।'],
+      ['মায়ের বুকের দুধে প্রধান শর্করা কোনটি?', ['গ্লুকোজ','ফ্রুক্টোজ','ল্যাকটোজ','সুক্রোজ'], 2, 'বুকের দুধের প্রধান কার্বোহাইড্রেট হলো ল্যাকটোজ।'],
+      ['১–৫ বছরের শিশুর ওজন পরিমাপের গ্রোথ চার্টে কয়টি কালার জোন থাকে?', ['২টি','৪টি','৩টি','৫টি'], 2, 'পরীক্ষার প্রচলিত উত্তরে তিনটি কালার জোন বলা হয়।'],
+      ['রক্ত জমাট বাঁধার জন্য কোন প্লাজমা প্রোটিন ও ভিটামিন একসঙ্গে কাজ করে?', ['ফাইব্রিনোজেন ও ভিটামিন K','অ্যালবুমিন ও ভিটামিন C','গ্লোবিউলিন ও ভিটামিন D','কেসিন ও ভিটামিন A'], 0, 'ফাইব্রিনোজেন ও ভিটামিন K রক্ত জমাট বাঁধায় গুরুত্বপূর্ণ।'],
+      ['জাতীয় শিশু সুরক্ষা কমিশন (NCPCR) কত সালে গঠিত হয়?', ['২০০৫','২০১৫','২০১০','২০০৭'], 3, 'NCPCR ২০০৭ সালে গঠিত হয়।'],
+      ['চালে ভিটামিন ও খনিজ যোগ করার প্রক্রিয়াকে কী বলে?', ['ফর্টিফিকেশন','ফারমেন্টেশন','পাস্তুরাইজেশন','ফিল্ট্রেশন'], 0, 'খাদ্যে পুষ্টি উপাদান যোগ করে সমৃদ্ধ করাই ফর্টিফিকেশন।'],
+      ['মুখে খাওয়ার পোলিও টিকা OPV-এর উদ্ভাবক কে?', ['লুই পাস্তুর','আলবার্ট সাবিন','এডওয়ার্ড জেনার','রবার্ট কখ'], 1, 'OPV বা Oral Polio Vaccine উদ্ভাবন করেন আলবার্ট সাবিন।'],
+      ['অঙ্গনওয়াড়ি কেন্দ্র রাজ্য সরকারের কোন মন্ত্রকের অধীনে পরিচালিত হয়?', ['স্বাস্থ্য ও পরিবার কল্যাণ','পঞ্চায়েত','শিক্ষা','নারী ও শিশু বিকাশ'], 3, 'অঙ্গনওয়াড়ি পরিষেবা নারী ও শিশু বিকাশ মন্ত্রকের অধীন।'],
+      ['শিশু সুরক্ষার জাতীয় জরুরি হেল্পলাইন নম্বর কত?', ['১০০','১০২','১০৯৮','১১২'], 2, 'CHILDLINE-এর পরিচিত শিশু সহায়তা নম্বর ১০৯৮।'],
+      ['কোনটি সংক্রামক রোগ নয়?', ['ডায়াবেটিস','যক্ষা','হাম','করোনা'], 0, 'ডায়াবেটিস অসংক্রামক রোগ; অন্যগুলি সংক্রামক।'],
+      ['মানবদেহে দ্রুত শক্তি উৎপন্ন করে কোন খাদ্য উপাদান?', ['প্রোটিন','কার্বোহাইড্রেট','ফ্যাট','ভিটামিন'], 1, 'কার্বোহাইড্রেট দ্রুত শক্তির প্রধান উৎস।'],
+      ['গর্ভাবস্থায় Td টিকা সাধারণত কয়টি ডোজ দেওয়া হয়?', ['১টি','৩টি','২টি','৪টি'], 2, 'আগে পর্যাপ্ত টিকা না থাকলে Td-1 ও ৪ সপ্তাহ পরে Td-2 দেওয়া হয়।'],
+      ['ভারতে জাতীয় শিশু দিবস কবে পালিত হয়?', ['৫ সেপ্টেম্বর','১৪ নভেম্বর','২ অক্টোবর','২৫ ডিসেম্বর'], 1, '১৪ নভেম্বর জওহরলাল নেহরুর জন্মদিনে জাতীয় শিশু দিবস পালিত হয়।'],
+      ['SAM-এর পূর্ণরূপ কী?', ['Severe Acute Malnutrition','Systemic Acute Malnutrition','Severe Age Malnutrition','Standard Active Malnutrition'], 0, 'SAM অর্থ Severe Acute Malnutrition বা গুরুতর তীব্র অপুষ্টি।'],
+      ['PMMVY-এর মূল উদ্দেশ্য কী?', ['বিনামূল্যে বাড়ি দেওয়া','গর্ভবতী ও প্রসূতি মাকে আর্থিক সহায়তা ও পুষ্টি সহায়তা','বিনামূল্যে পোশাক দেওয়া','কর্মসংস্থান তৈরি করা'], 1, 'PMMVY মাতৃত্বকালীন পুষ্টি ও আংশিক মজুরি-ক্ষতির সহায়তার জন্য।'],
+      ['BCG টিকা কখন দেওয়া উচিত?', ['জন্মের সময়','৬ মাস পরে','১ বছর পরে','৫ বছর পরে'], 0, 'BCG জন্মের সময় দেওয়া হয়; না হলে এক বছর বয়স পর্যন্ত দেওয়া যেতে পারে।'],
+      ['টাইফয়েড রোগ সাধারণত কীভাবে ছড়ায়?', ['দূষিত জল ও খাবার','মশার কামড়','বাতাস','ত্বকের স্পর্শ'], 0, 'টাইফয়েড দূষিত জল ও খাবারের মাধ্যমে ছড়ায়।'],
+      ['ICDS-এর সুবিধাভোগী কারা?', ['শুধু ০–৬ বছরের শিশু','শুধু গর্ভবতী ও প্রসূতি নারী','শুধু কিশোরী মেয়ে','উপরের সকলেই'], 3, 'শিশু, গর্ভবতী ও প্রসূতি মা এবং কিশোরীরা ICDS-সংশ্লিষ্ট সুবিধাভোগী।'],
+      ['আন্তর্জাতিক নারী দিবস কবে?', ['৮ মার্চ','১২ এপ্রিল','৫ মে','১৪ নভেম্বর'], 0, 'আন্তর্জাতিক নারী দিবস ৮ মার্চ পালিত হয়।'],
+      ['রক্তে শর্করার মাত্রা কমাতে কোন হরমোন কাজ করে?', ['থাইরক্সিন','ইনসুলিন','অ্যাড্রেনালিন','ইস্ট্রোজেন'], 1, 'ইনসুলিন রক্তের গ্লুকোজ কমাতে সাহায্য করে।'],
+      ['WHO-এর সুপারিশ অনুযায়ী শিশুকে কত মাস শুধু মায়ের দুধ দিতে হয়?', ['৩ মাস','১২ মাস','৯ মাস','৬ মাস'], 3, 'প্রথম ৬ মাস শুধু মায়ের দুধ; জলও নয়।'],
+      ['ORS-এর প্রধান কাজ কী?', ['জ্বর কমানো','জলশূন্যতা প্রতিরোধ করা','হিমোগ্লোবিন বাড়ানো','ওজন বাড়ানো'], 1, 'ORS ডায়রিয়াজনিত জল ও লবণের ঘাটতি পূরণ করে।'],
+      ['লেবু, আমলকি ও পেয়ারায় কোন ভিটামিন বেশি থাকে?', ['ভিটামিন A','ভিটামিন B6','ভিটামিন C','ভিটামিন K'], 2, 'লেবু, আমলকি ও পেয়ারা ভিটামিন C-এর ভালো উৎস।'],
+      ['ভিটামিন C-এর অভাবে কোন রোগ হয়?', ['স্কার্ভি','রিকেটস','রাতকানা','বেরিবেরি'], 0, 'ভিটামিন C-এর অভাবে স্কার্ভি হয়।'],
+      ['ভিটামিন D-এর রাসায়নিক নাম কী?', ['রেটিনল','ক্যালসিফেরল','অ্যাসকরবিক অ্যাসিড','থায়ামিন'], 1, 'ভিটামিন D-এর রাসায়নিক নাম ক্যালসিফেরল।'],
+      ['ভিটামিন A-এর অভাবে কোন সমস্যা দেখা যায়?', ['রাতকানা','স্কার্ভি','বেরিবেরি','গয়টার'], 0, 'ভিটামিন A-এর অভাবে রাতকানা বা নাইট ব্লাইন্ডনেস হয়।'],
+      ['ভিটামিন B1-এর রাসায়নিক নাম কী?', ['থায়ামিন','রাইবোফ্লাভিন','নায়াসিন','ফলিক অ্যাসিড'], 0, 'ভিটামিন B1-এর রাসায়নিক নাম থায়ামিন।'],
+      ['স্টান্টিং বলতে কী বোঝায়?', ['বয়সের তুলনায় উচ্চতা কম','উচ্চতার তুলনায় ওজন কম','অতিরিক্ত ওজন','ঘাড় ফুলে যাওয়া'], 0, 'বয়স-অনুপাতে উচ্চতা কম হওয়াকে স্টান্টিং বলে।'],
+      ['গয়টার সাধারণত কোন খনিজের ঘাটতিতে হয়?', ['আয়োডিন','আয়রন','ক্যালসিয়াম','জিঙ্ক'], 0, 'আয়োডিনের ঘাটতিতে থাইরয়েড গ্রন্থি ফুলে গয়টার হয়।'],
+      ['রক্তাল্পতা প্রতিরোধে কোন খনিজ বিশেষ জরুরি?', ['আয়রন','সোডিয়াম','পটাশিয়াম','ফ্লোরাইড'], 0, 'হিমোগ্লোবিন তৈরিতে আয়রন জরুরি, তাই এটি রক্তাল্পতা প্রতিরোধে গুরুত্বপূর্ণ।'],
+      ['TB-এর জীবাণুর নাম কী?', ['Salmonella Typhi','Mycobacterium tuberculosis','Vibrio cholerae','Plasmodium'], 1, 'যক্ষ্মার জীবাণু Mycobacterium tuberculosis।'],
+      ['টাইফয়েডের জীবাণুর নাম কী?', ['Salmonella Typhi','Mycobacterium tuberculosis','HIV','Entamoeba'], 0, 'টাইফয়েডের জীবাণু Salmonella Typhi।'],
+      ['OPV-এর পূর্ণরূপ কী?', ['Oral Polio Vaccine','Oral Protection Vaccine','Organ Polio Vaccine','Optical Polio Vaccine'], 0, 'OPV-এর পূর্ণরূপ Oral Polio Vaccine।'],
+      ['MCP-এর পূর্ণরূপ কী?', ['Mother and Child Protection','Medical Child Plan','Mother Care Programme','Maternal Card Programme'], 0, 'MCP কার্ডের পূর্ণরূপ Mother and Child Protection Card।'],
+      ['কলোস্ট্রামকে শিশুর জন্য বিশেষ উপকারী বলা হয় কেন?', ['এতে IgA অ্যান্টিবডি থাকে','এতে শুধু চিনি থাকে','এতে জল নেই','এটি হজম হয় না'], 0, 'কলোস্ট্রামের IgA শিশুকে অনেক সংক্রমণ থেকে সুরক্ষা দেয়।'],
+      ['ফ্যাট প্রতি গ্রামে কত কিলোক্যালরি শক্তি দেয়?', ['৪ kcal','৯ kcal','৭ kcal','২ kcal'], 1, 'ফ্যাট সবচেয়ে বেশি শক্তি দেয়: প্রতি গ্রামে ৯ kcal।'],
+      ['কার্বোহাইড্রেট প্রতি গ্রামে কত কিলোক্যালরি শক্তি দেয়?', ['৪ kcal','৯ kcal','৭ kcal','২ kcal'], 0, 'কার্বোহাইড্রেট প্রতি গ্রামে ৪ kcal শক্তি দেয়।'],
+      ['ডায়রিয়ায় শিশুকে ORS-এর সঙ্গে কোন খাবার চালিয়ে যেতে হবে?', ['মায়ের দুধ','শুধু মিষ্টি জল','কোনো খাবার নয়','শুধু ফলের রস'], 0, 'ডায়রিয়ার সময়ও মায়ের দুধ চালিয়ে যেতে হয়; প্রয়োজনে ORS দিতে হয়।']
+    ];
+    const labels = ['A','B','C','D']; let order=[], current=0, score=0, locked=false;
+    const quiz=document.getElementById('quiz'), count=document.getElementById('count'), scoreTop=document.getElementById('scoreTop'), bar=document.getElementById('bar');
+    function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function start(){ order=shuffle([...questions.keys()]); current=0; score=0; render(); }
+    function render(){ locked=false; const q=questions[order[current]]; count.textContent=`প্রশ্ন ${current+1} / ${questions.length}`; scoreTop.textContent=`স্কোর: ${score}`; bar.style.width=`${(current/questions.length)*100}%`;
+      quiz.innerHTML=`<span class="tag">ICDS প্রস্তুতি</span><div class="question">${q[0]}</div><div class="options">${q[1].map((x,i)=>`<button class="option" data-i="${i}"><span class="letter">${labels[i]}</span>${x}</button>`).join('')}</div><div class="feedback" id="feedback"></div><button class="next" id="next" hidden>${current===questions.length-1?'ফলাফল দেখুন':'পরের প্রশ্ন →'}</button>`;
+      quiz.querySelectorAll('.option').forEach(b=>b.onclick=()=>answer(Number(b.dataset.i))); document.getElementById('next').onclick=next;
+    }
+    function answer(chosen){ if(locked)return; locked=true; const q=questions[order[current]], buttons=quiz.querySelectorAll('.option'), correct=chosen===q[2]; buttons.forEach((b,i)=>{ b.disabled=true; if(i===q[2])b.classList.add('correct'); else if(i===chosen)b.classList.add('wrong'); }); if(correct)score++; scoreTop.textContent=`স্কোর: ${score}`;
+      const f=document.getElementById('feedback'); f.className=`feedback show ${correct?'good':'bad'}`; f.innerHTML=`<div class="answer-line">${correct?'✅ সঠিক উত্তর!':'❌ ভুল উত্তর'}</div><div><b>সঠিক উত্তর: ${labels[q[2]]}. ${q[1][q[2]]}</b></div><div>${q[3]}</div>`; document.getElementById('next').hidden=false;
+    }
+    function next(){ current++; if(current<questions.length)render(); else result(); }
+    function result(){ bar.style.width='100%'; count.textContent='কুইজ শেষ'; quiz.innerHTML=`<div class="result"><span class="tag">অভিনন্দন</span><h2>আপনার ফলাফল</h2><div class="score">${score} / ${questions.length}</div><p>${score>=40?'দারুণ প্রস্তুতি!':'ভুল প্রশ্নগুলোর ব্যাখ্যা আবার দেখে নিন।'}</p><button class="next restart" onclick="start()">আবার নতুন ক্রমে শুরু করুন</button></div>`; }
+    start();
+  </script>
+</body>
+</html>
